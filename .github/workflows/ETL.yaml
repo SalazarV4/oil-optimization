@@ -1,0 +1,23 @@
+name: EIA/FRED data extractor
+
+on:
+  schedule:
+    - cron: '30 7 * * 1,4'
+      timezone: 'America/Guayaquil'
+  workflow_dispatch:
+
+jobs:
+  data_pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo Content
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12.1'
+
+      - name: Install Poetry
+        run: |
+          curl -sSL https://install.python-poetry.org | python3 -
