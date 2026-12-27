@@ -36,7 +36,10 @@ class BaseExtractor(ABC):
         adapter = HTTPAdapter(max_retries=3)
         self.session.mount("https://", adapter)
 
-    def get(self, url: str, method: str = "GET", payload: dict[str,Any] | None = None):
+    def get(self,
+            url: str,
+            method: str = "GET",
+            payload: dict[str,Any] | None = None):
         try:
             if not payload:
                 logger.warning("No query parameters are being sent to %s due to empty payload", url)
@@ -51,6 +54,7 @@ class BaseExtractor(ABC):
 
             if r.status_code == 200:
                 return r.json()
+            
         except requests.exceptions.HTTPError as e:
             logger.exception(e)
 
@@ -86,7 +90,7 @@ class EIAExtractor(BaseExtractor):
     def create_file(self, label:str, params:dict[str,Any]):
         data_list = []
         params['payload']['api_key'] = self.api_key
-        if "date_intervals" in params.keys():
+        if "date_intervals" in params:
             for i, date in enumerate(params['date_intervals']):
                 payload = params['payload'].copy()
                 payload['start'] = date[0]
