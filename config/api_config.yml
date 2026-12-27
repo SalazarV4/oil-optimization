@@ -3,34 +3,24 @@ eia_api:
     url: https://api.eia.gov/v2/petroleum/pri/spt/data
     payload: 
       api_key: null
-      facets[product][]: [EPCWTI,EPCBRENT]
-      start: '2014-12-26'
+      facets[product][]: [EPCWTI,EPCBRENT,EPD2DC,EPD2F,EPMRR,EPMRU]
       sort[0][column]: period
-      sort[0][direction]: asc
+      sort[0][direction]: desc
       frequency: daily
       data[0]: value
-    date_intervals:
-      - ['2014-12-26','2024-10-31']
-      - ['2024-11-01',null]
   oil_production:
     url: https://api.eia.gov/v2/petroleum/crd/crpdn/data
     payload:
       api_key: null
       facets[product][]: EPC0
-      start: '2015-01-01'
       sort[0][column]: period
       sort[0][direction]: asc
       data[0]: value
-    date_intervals:
-      - ['2015-01','2020-02']
-      - ['2020-02','2025-03']
-      - ['2025-03',null]
   input_utilization:
     url: https://api.eia.gov/v2/petroleum/pnp/wiup/data
     payload:
       api_key: null
-      facets[series][]: [WCRRIP12,WCRRIP22,WCRRIP32,WCRRIP42,WCRRIP52,WOCLEUS2]
-      start: '2015-01-01'
+      facets[process][]: [YIY,YRL]
       sort[0][column]: period
       sort[0][direction]: asc
       data[0]: value
@@ -38,55 +28,47 @@ eia_api:
     url: https://api.eia.gov/v2/petroleum/pri/gnd/data
     payload:
       api_key: null
-      facets[product][]: EPM0
-      start: '2015-01-01'
+      facets[product][]: [EPM0,EPMP,EPMR]
+      facets[duoarea][]: [NUS,R10,R20,R30,R40,R50]
       sort[0][column]: period
       sort[0][direction]: asc
       data[0]: value
-    date_intervals:
-    - ['2015-01-01','2017-12-31']
-    - ['2017-12-31','2021-03-31']
-    - ['2021-03-31','2024-06-30']
-    - ['2024-06-30',null]
   imports_and_exports:
     url: https://api.eia.gov/v2/petroleum/move/wkly/data
     payload:
       api_key: null
-      facets[product][]: EPC0
-      start: '2015-01-01'
+      facets[product][]: [EPC0,EP00,EPM0]
       sort[0][column]: period
       sort[0][direction]: asc
       data[0]: value
-    date_intervals:
-    - ['2015-01-01','2023-08-31']
-    - ['2023-08-31',null]
   weekly_stocks:
     url: https://api.eia.gov/v2/petroleum/stoc/wstk/data
     payload:
       api_key: null
       facets[series][]: [WCESTUS1,WCSSTUS1,WGTSTUS1]
-      start: '2015-01-01'
       sort[0][column]: period
       sort[0][direction]: asc
       data[0]: value
 fred_api:
-  us_dollar_index: 
-    series_id: DTWEXBGS
-    api_key: null
-    file_type: json
-    observation_start: '2014-12-29'
-  volatility_index:
-    series_id: VIXCLS
-    api_key: null
-    file_type: json
-    observation_start: '2014-12-29'
-  cpi_energy:
-    series_id: CPIENGSL
-    api_key: null
-    file_type: json
-    observation_start: '2015-01-01'
-  sp500:
-    series_id: SP500
-    api_key: null
-    file_type: json
-    observation_start: '2014-12-29'
+  url: https://api.stlouisfed.org/fred/series/observations
+  payload:
+    us_dollar_index: 
+      series_id: DTWEXBGS
+      api_key: null
+      file_type: json
+      observation_start: '2014-12-29'
+    volatility_index:
+      series_id: VIXCLS
+      api_key: null
+      file_type: json
+      observation_start: '2014-12-29'
+    cpi_energy:
+      series_id: CPIENGSL
+      api_key: null
+      file_type: json
+      observation_start: '2015-01-01'
+    sp500:
+      series_id: SP500
+      api_key: null
+      file_type: json
+      observation_start: '2014-12-29'
